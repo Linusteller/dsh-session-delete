@@ -55,6 +55,8 @@ dsh plugin --profile desktop add dsh-delete-sessions
 - session id 会先经 `sessionPersistence.stat()` 校验真实存在，才继续删除。
 - `locate()` 路径由 DSH 自身的 `encodeSegment` 编码，无路径穿越。
 
+浏览器请求会按页面的 `document.baseURI` 解析插件路由，因此 DSH 即使挂在反向代理的目录前缀下（例如 `/app/dsh-fnos/workspace/`）也能正确调用删除接口。
+
 ## 局限
 
 - 若 profile 未挂载 `session_projcache` 域或 `~/.dsh/sessions` 无法定位，投影缓存/日志目录可能残留（缓存下次冷读自动重建；日志需手动清理）。
